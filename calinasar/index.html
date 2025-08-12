@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calinasar - Daily Words Game</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">🎧📚</span>
+        <h1>Calinasar</h1>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn" data-target="learn">Learn</button>
+        <button class="nav-btn" data-target="quiz">Quiz</button>
+        <button class="nav-btn" data-target="manage">Add Words</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="learn" class="view hidden" aria-label="Learn">
+        <div class="toolbar">
+          <label>
+            Show
+            <select id="learn-filter">
+              <option value="today">Today</option>
+              <option value="all">All</option>
+            </select>
+          </label>
+          <div class="spacer"></div>
+          <button id="prev-card" class="secondary">Prev</button>
+          <button id="next-card" class="secondary">Next</button>
+        </div>
+
+        <div id="card" class="card" aria-live="polite">
+          <img id="card-image" class="card-image" alt="Word image" />
+          <div class="card-texts">
+            <div id="card-en" class="card-en">—</div>
+            <div id="card-so" class="card-so">—</div>
+          </div>
+          <div class="card-actions">
+            <button id="play-audio" class="primary">Play</button>
+          </div>
+        </div>
+
+        <p id="learn-empty" class="empty hidden">No words for this filter yet. Add some in "Add Words".</p>
+      </section>
+
+      <section id="quiz" class="view hidden" aria-label="Quiz">
+        <div class="quiz-container">
+          <div class="quiz-card">
+            <div class="quiz-prompt">
+              <img id="quiz-image" class="quiz-image" alt="Quiz image" />
+              <div class="quiz-en" id="quiz-en">—</div>
+            </div>
+            <div id="quiz-options" class="quiz-options"></div>
+            <div class="quiz-actions">
+              <button id="quiz-play" class="secondary">Play Sound</button>
+              <button id="quiz-next" class="primary">Next</button>
+            </div>
+            <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="manage" class="view" aria-label="Add Words">
+        <form id="word-form" class="word-form">
+          <h2>Add a new word</h2>
+          <div class="form-grid">
+            <label>
+              English
+              <input id="en-input" name="english" required placeholder="e.g., safety" />
+            </label>
+            <label>
+              Somali
+              <input id="so-input" name="somali" placeholder="e.g., badbaado" />
+            </label>
+            <label>
+              Picture (optional)
+              <input id="img-input" type="file" accept="image/*" />
+            </label>
+            <label>
+              Audio (upload optional)
+              <input id="audio-input" type="file" accept="audio/*" />
+            </label>
+            <div class="recording">
+              <button id="record-btn" type="button" class="secondary">Record</button>
+              <span id="recording-status" class="recording-status">Not recording</span>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="primary">Save Word</button>
+            <button id="reset-form" type="reset" class="secondary">Clear</button>
+          </div>
+        </form>
+
+        <div class="list-header">
+          <h2>All words</h2>
+          <div class="list-actions">
+            <button id="export-btn" class="secondary">Export</button>
+            <label class="import-label">
+              Import
+              <input id="import-input" type="file" accept="application/json" />
+            </label>
+          </div>
+        </div>
+        <div id="words-list" class="words-list"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <small>© <span id="year"></span> Calinasar</small>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
